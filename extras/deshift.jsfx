@@ -1,0 +1,25 @@
+desc:Frequency De-Shift (Complex input) (Userminusone)
+
+// This effect meant to undo any frequency shifting done by previous frequency shift effects
+
+in_pin:left real
+in_pin:right real
+in_pin:left imag
+in_pin:right imag
+in_pin:deshift real
+in_pin:deshift imag
+out_pin:left real
+out_pin:right real
+out_pin:left imag
+out_pin:right imag
+out_pin:deshift real
+out_pin:deshift imag
+
+@sample
+quadosc.u = spl4;
+quadosc.v = spl5;
+
+cur0 = spl0 * quadosc.u - spl2 * quadosc.v; cur1 = spl1 * quadosc.u - spl3 * quadosc.v;
+cur2 = spl2 * quadosc.u + spl0 * quadosc.v; cur3 = spl3 * quadosc.u + spl1 * quadosc.v;
+spl0 = cur0;spl2 = cur2;
+spl1 = cur1;spl3 = cur3;

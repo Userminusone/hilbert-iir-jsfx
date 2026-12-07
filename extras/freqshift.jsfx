@@ -1,0 +1,57 @@
+desc:Frequency Shift (Complex input) (Userminusone)
+
+slider1:freq=0<-2000, 2000, 0.0001>Freq (Hz)
+
+in_pin:left real
+in_pin:right real
+in_pin:left imag
+in_pin:right imag
+in_pin:deshift real
+in_pin:deshift imag
+out_pin:left real
+out_pin:right real
+out_pin:left imag
+out_pin:right imag
+out_pin:deshift real
+out_pin:deshift imag
+
+@init
+// Variables under the quadosc namespace refer to Martin Vicanek's
+// hyperstable equi-amplitude quaderature oscillator
+quadosc.u = 1;
+quadosc.v = 0;
+quadosc.w = 2 * $pi * freq / srate;
+quadosc.k1 = tan(0.5*quadosc.w);
+quadosc.k2 = 2*quadosc.k1/(1 + quadosc.k1 * quadosc.k1);
+
+lastfreq = freq;
+
+@slider
+(lastfreq != freq) ? (
+  // Invnorm is probably usually close to one, but normalization on
+  // frequency change ensures no gradual drift of amplitude, as
+  // Martin Vicanek mentioned this as a potential problem
+  invnorm = 1 / sqrt(quadosc.u * quadosc.u + quadosc.v * quadosc.v);
+  quadosc.u = quadosc.u * invnorm;
+  quadosc.v = quadosc.v * invnorm;
+  quadosc.w = 2 * $pi * freq / srate;
+  quadosc.k1 = tan(0.5*quadosc.w);
+  quadosc.k2 = 2*quadosc.k1/(1 + quadosc.k1 * quadosc.k1);
+  
+  lastfreq = freq;
+);
+
+@sample
+cur0 = spl0 * quadosc.u - spl2 * quadosc.v; cur1 = spl1 * quadosc.u - spl3 * quadosc.v;
+cur2 = spl2 * quadosc.u + spl0 * quadosc.v; cur3 = spl3 * quadosc.u + spl1 * quadosc.v;
+spl0 = cur0;spl2 = cur2;
+spl1 = cur1;spl3 = cur3;
+// Additional "deshift" output allows perfectly undoing the frequency shift
+// regardless of the original amount applied
+cur4 = spl4 * quadosc.u + spl5 * quadosc.v;cur5 = spl4 * quadosc.u - spl5 * quadosc.v;
+spl4 = cur4;spl5 = cur5;
+
+tmp = quadosc.u - quadosc.k1*quadosc.v;
+quadosc.v = quadosc.v + quadosc.k2*tmp;
+quadosc.u = tmp - quadosc.k1*quadosc.v;
+

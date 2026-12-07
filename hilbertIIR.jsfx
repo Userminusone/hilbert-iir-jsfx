@@ -3,7 +3,7 @@ desc:hilbert IIR (14th order) (Signalsmith, Userminusone)
 // and refers to the real part of a complex number with the prefix "u" (for "unitary" or "unit")
 // to prevent confusion with the use of "r" as shorthand for "right" as in a left/right stereo pair
 
-// The "deshift" output pins come in handy when the "FreqShift" and "DeShift" plugins are used
+// The "deshift" output pins come in handy when the "Frequency Shift" and "Frequency De-Shift" plugins are used
 
 in_pin:left real
 in_pin:right real
