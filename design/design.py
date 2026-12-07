@@ -65,7 +65,8 @@ struct HilbertIIRCoeffs {
 
 # Additionally write the results out as a block of JSFX code
 print("""//////////// BEGINNING OF DESIGN.PY COEFFICIENTS
-// make sure hilbertIIR.states is set to whatever free buffer index is available
+// make sure freemem is set to whatever free buffer index is available
+hilbertIIR.states = freemem;
 hilbertIIR.order = %i;
 hilbertIIR.bufPos = 0;
 loop(hilbertIIR.order * 4,   hilbertIIR.states[hilbertIIR.bufPos] = 0; hilbertIIR.bufPos += 1;   );

@@ -8,7 +8,7 @@ It uses a pre-baked continuous-time filter, which is converted into a discrete-t
 
 While the provided JSFX implementation works as a standalone effect (so long as you manage REAPER's channel routing to include the real and imaginary components of the left and right channels), it also serves as a component you can incorporate into any effect that requires an analytic signal, so long as you keep these implementation details in mind:
  - All variables (buffers included) use JSFX's pseudo-namespacing for variable names, so they share the prefix `hilbertIIR.` to minimize the chance of conflicting with other variables in the effect.
- - In terms of buffers, this implementation is designed under the assumption that `hilbertIIR.states` has been initialized to a free memory index, and that all memory after that index is free to use right up to the index of `freemem`, which is set to the first free index after the memory indices in use by the hilbertIIR buffers upon initialization.
+ - In terms of buffers, this implementation is designed under the assumption that `freemem` has been initialized to a free memory index, and that there is space after that index to store new buffers, up until `freemem` has been updated to indicate the next free memory index after the hilbertIIR buffers.
 
 
 The C++ usage guide as described in the original repo is as follows:

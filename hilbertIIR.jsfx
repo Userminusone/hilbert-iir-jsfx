@@ -17,6 +17,7 @@ out_pin:deshift real
 out_pin:deshift imag
 
 @init
+freemem = 0;
 // A unit pass gain is useful for repeated applications of the filter,
 // but if you're only using this once on a real-valued left/right pair,
 // use a pass gain of 2 instead. (Aka ~6dB boost)
@@ -26,7 +27,8 @@ hilbertIIR.coeffMult = hilbertIIR.passGain * hilbertIIR.freqFactor;
 hilbertIIR.states = 0;
 
 //////////// BEGINNING OF DESIGN.PY COEFFICIENTS
-// make sure hilbertIIR.states is set to whatever free buffer index is available
+// make sure freemem is set to whatever free buffer index is available
+hilbertIIR.states = freemem;
 hilbertIIR.order = 14;
 hilbertIIR.bufPos = 0;
 loop(hilbertIIR.order * 4,   hilbertIIR.states[hilbertIIR.bufPos] = 0; hilbertIIR.bufPos += 1;   );
