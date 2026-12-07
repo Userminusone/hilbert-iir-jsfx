@@ -48,7 +48,7 @@ spl0 = cur0;spl2 = cur2;
 spl1 = cur1;spl3 = cur3;
 // Additional "deshift" output allows perfectly undoing the frequency shift
 // regardless of the original amount applied
-cur4 = spl4 * quadosc.u + spl5 * quadosc.v;cur5 = spl4 * quadosc.u - spl5 * quadosc.v;
+cur4 = spl4 * quadosc.u + spl5 * quadosc.v;cur5 = spl5 * quadosc.u - spl4 * quadosc.v;
 spl4 = cur4;spl5 = cur5;
 
 tmp = quadosc.u - quadosc.k1*quadosc.v;
