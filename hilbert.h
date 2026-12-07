@@ -1,6 +1,6 @@
 /* Signalsmith's Hilbert IIR: A single-file, dependency-free Hilbert filter.
 
-Copyright (c) 2024 Geraint Luff / Signalsmith Audio Ltd.
+Copyright (c) 2026 Geraint Luff / Signalsmith Audio Ltd., Joseph Sheasby / Userminusone
 
 Released under 0BSD: BSD Zero Clause License
 */
@@ -13,39 +13,43 @@ Released under 0BSD: BSD Zero Clause License
 
 namespace signalsmith { namespace hilbert {
 
-// produced with design.py
+// produced with design.py, this is the modified version from Userminusone's fork
 template<typename Sample>
 struct HilbertIIRCoeffs {
-	static constexpr int order = 12;
+	static constexpr int order = 14;
 	std::array<std::complex<Sample>, order> coeffs{{
-		{Sample(-0.000224352093802), Sample(0.00543499018201)},
-		{Sample(0.0107500557815), Sample(-0.0173890685681)},
-		{Sample(-0.0456795873917), Sample(0.0229166931429)},
-		{Sample(0.11282500582), Sample(0.00278413661237)},
-		{Sample(-0.208067578452), Sample(-0.104628958675)},
-		{Sample(0.28717837501), Sample(0.33619239719)},
-		{Sample(-0.254675294431), Sample(-0.683033899655)},
-		{Sample(0.0481081835026), Sample(0.954061589374)},
-		{Sample(0.227861357867), Sample(-0.891273574569)},
-		{Sample(-0.365411839137), Sample(0.525088317271)},
-		{Sample(0.280729061131), Sample(-0.155131206606)},
-		{Sample(-0.0935061787728), Sample(0.00512245855404)}
+		{Sample(0.0027034085095361), Sample(0.0018172397392738)},
+		{Sample(-0.0042427835412366), Sample(-0.0121410254311239)},
+		{Sample(-0.0119742315785636), Sample(0.0329683921062898)},
+		{Sample(0.0701477920924674), Sample(-0.0479285373581862)},
+		{Sample(-0.1939995170074163), Sample(0.0047883087648038)},
+		{Sample(0.3632620273820212), Sample(0.2001307008842553)},
+		{Sample(-0.4448751969203491), Sample(-0.6473704424734785)},
+		{Sample(0.2551141210396727), Sample(1.1593923325957176)},
+		{Sample(0.1499693862057322), Sample(-1.2620109115579605)},
+		{Sample(-0.4372866880286320), Sample(0.8281877053770407)},
+		{Sample(0.4213256427047793), Sample(-0.3041761120506743)},
+		{Sample(-0.2389798355108974), Sample(0.0156295110941053)},
+		{Sample(0.0766010131073101), Sample(0.0511027850887386)},
+		{Sample(-0.0082638847460798), Sample(-0.0222474638250647)}
 	}};
 	std::array<std::complex<Sample>, order> poles{{
-		{Sample(-0.00495335976478), Sample(0.0092579876872)},
-		{Sample(-0.017859491302), Sample(0.0273493725543)},
-		{Sample(-0.0413714373155), Sample(0.0744756910287)},
-		{Sample(-0.0882148408885), Sample(0.178349677457)},
-		{Sample(-0.17922965812), Sample(0.39601340223)},
-		{Sample(-0.338261800753), Sample(0.829229533354)},
-		{Sample(-0.557688699732), Sample(1.61298538328)},
-		{Sample(-0.735157736148), Sample(2.79987398682)},
-		{Sample(-0.719057381172), Sample(4.16396166128)},
-		{Sample(-0.517871025209), Sample(5.29724826804)},
-		{Sample(-0.280197469471), Sample(5.99598602388)},
-		{Sample(-0.0852751354531), Sample(6.3048492377)}
+		{Sample(-0.0029404315483115), Sample(0.0099743212663553)},
+		{Sample(-0.0110250258972442), Sample(0.0186815012468972)},
+		{Sample(-0.0272873895726196), Sample(0.0426377303721218)},
+		{Sample(-0.0632167738577728), Sample(0.0996303574527802)},
+		{Sample(-0.1416264677446674), Sample(0.2306926204075354)},
+		{Sample(-0.3002267381448392), Sample(0.5229622773567568)},
+		{Sample(-0.5669258279816275), Sample(1.1323516870351469)},
+		{Sample(-0.8568020439851168), Sample(2.2180271277734898)},
+		{Sample(-0.9199804423568866), Sample(3.6481293156671435)},
+		{Sample(-0.6835018259456233), Sample(4.9048418685534836)},
+		{Sample(-0.3866704210179130), Sample(5.6797206005950160)},
+		{Sample(-0.1863137878726300), Sample(6.0662730765504884)},
+		{Sample(-0.0789373252119298), Sample(6.2378968683383222)},
+		{Sample(-0.0214232042637690), Sample(6.3015876132773680)}
 	}};
-	Sample direct = 0.000262057212648;
+	Sample direct = 0.0;
 };
 
 template<typename Sample>

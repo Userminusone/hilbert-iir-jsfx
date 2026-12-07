@@ -37,7 +37,8 @@ void plot(Sample sampleRate=48000) {
 	auto &spectrumPlotZoom = figure(0, 2).plot(400, 100);
 	spectrumPlot.x.major(0).major(sampleRate/2, "N").major(-sampleRate/2, "-N").minor(20000, "20k").label("Hz");
 	spectrumPlot.y.major(0).minors(-120, -90, -60, -30).label("dB");
-	spectrumPlotZoom.x.major(0).minors(-200, 200).linear(-400, 400).label("Hz");
+  // Additional ticks to highlight the transition between -40Hz and 40Hz
+	spectrumPlotZoom.x.major(0).minors(-200, -40, 40, 200).linear(-400, 400).label("Hz");
 	spectrumPlotZoom.y.major(0).minors(-60, -40, -20).linear(-80, 3).label("dB");
 	auto &dbLine = spectrumPlot.line();
 	auto &dbLine2 = spectrumPlotZoom.line();
