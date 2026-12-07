@@ -55,7 +55,7 @@ Here's the impulse/spectrum when running at 96kHz:
 
 <img src="design/plots/plot-96000@2x.png" width="472" height="422">
 
-The passband ripple is 0.5dB.
+The passband ripple is 0.25dB.
 
 ### Filter design / IIT
 
