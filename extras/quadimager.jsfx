@@ -18,8 +18,8 @@ out_pin:right imag
 @sample
 midWetMix = midWetMix_param / 100;
 sideWetMix = sideWetMix_param / 100;
-// ampComp is approximates the required gain change when the side channel
-// is about sideRef times the amplitude of the mid channel
+// ampComp tries to approximate the required gain change to loudness compensate
+// when the side channel is about sideRef times the amplitude of the mid channel
 baseAmp = 1 + sideRef;
 ampComp = baseAmp / (baseAmp + (1 - sideRef) * (sideWetMix - midWetMix) );
 
