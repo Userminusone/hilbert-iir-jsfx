@@ -1,0 +1,33 @@
+desc:Quadrature Imager (Complex input) (Userminusone)
+
+slider1:sideRef=0<0, 1, 0.001>Side Reference
+slider2:midWetMix_param=0<0,100,0.01>Wet Mix (Mid)
+slider3:midWetPol=1<-1,1,2>Wet Polarity (Mid)
+slider4:sideWetMix_param=0<0,100,0.01>Wet Mix (Side)
+slider5:sideWetPol=1<-1,1,2>Wet Polarity (Side)
+
+in_pin:left real
+in_pin:right real
+in_pin:left imag
+in_pin:right imag
+out_pin:left real
+out_pin:right real
+out_pin:left imag
+out_pin:right imag
+
+@sample
+midWetMix = midWetMix_param / 100;
+sideWetMix = sideWetMix_param / 100;
+// ampComp is approximates the required gain change when the side channel
+// is about sideRef times the amplitude of the mid channel
+baseAmp = 1 + sideRef;
+ampComp = baseAmp / (baseAmp + (1 - sideRef) * (sideWetMix - midWetMix) );
+
+midU = (spl0 + spl1) * 0.5; sideU = (spl0 - spl1) * 0.5;
+midI = (spl2 + spl3) * 0.5; sideI = (spl2 - spl3) * 0.5;
+
+midU += (midWetPol * sideI - midU) * midWetMix;
+sideU += (sideWetPol * midI - sideU) * sideWetMix;
+
+spl0 = midU + sideU;spl0 *= ampComp;
+spl1 = midU - sideU;spl1 *= ampComp;

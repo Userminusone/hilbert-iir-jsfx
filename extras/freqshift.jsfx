@@ -17,7 +17,7 @@ out_pin:deshift imag
 
 @init
 // Variables under the quadosc namespace refer to Martin Vicanek's
-// hyperstable equi-amplitude quaderature oscillator
+// hyperstable equi-amplitude quadrature oscillator
 quadosc.u = 1;
 quadosc.v = 0;
 quadosc.w = 2 * $pi * freq / srate;

@@ -2,7 +2,7 @@ desc:hilbert IIR (14th order) (Signalsmith, Userminusone)
 // Note: this implementation prefixes all variables with "hilbertIIR." for namespacing
 // and refers to the real part of a complex number with the prefix "u" (for "unitary" or "unit")
 // to prevent confusion with the use of "r" as shorthand for "right" as in a left/right stereo pair
-
+slider1:ampMult=1<1, 2, 1>Amplitude Multiplier
 // The "deshift" output pins come in handy when the "Frequency Shift" and "Frequency De-Shift" plugins are used
 
 in_pin:left real
@@ -18,12 +18,7 @@ out_pin:deshift imag
 
 @init
 freemem = 0;
-// A unit pass gain is useful for repeated applications of the filter,
-// but if you're only using this once on a real-valued left/right pair,
-// use a pass gain of 2 instead. (Aka ~6dB boost)
-hilbertIIR.passGain = 1;
 hilbertIIR.freqFactor = min(0.46, 20000/srate);
-hilbertIIR.coeffMult = hilbertIIR.passGain * hilbertIIR.freqFactor;
 hilbertIIR.states = 0;
 
 //////////// BEGINNING OF DESIGN.PY COEFFICIENTS
@@ -71,8 +66,8 @@ hilbertIIR.poles[hilbertIIR.bufPos] = -0.0214232042637690; hilbertIIR.bufPos += 
 // impulse invariance
 hilbertIIR.curidx = 0;
 loop(hilbertIIR.order,
-  hilbertIIR.coeffs[hilbertIIR.curidx] *= hilbertIIR.coeffMult;
-  hilbertIIR.coeffs[hilbertIIR.curidx + 1] *= hilbertIIR.coeffMult;
+  hilbertIIR.coeffs[hilbertIIR.curidx] *= hilbertIIR.freqFactor;
+  hilbertIIR.coeffs[hilbertIIR.curidx + 1] *= hilbertIIR.freqFactor;
   
   hilbertIIR.hilbertIIR.poleIm = hilbertIIR.poles[hilbertIIR.curidx + 1] * hilbertIIR.freqFactor;
   hilbertIIR.polenorm = exp(hilbertIIR.poles[hilbertIIR.curidx] * hilbertIIR.freqFactor);
@@ -88,8 +83,8 @@ loop(hilbertIIR.order,
 
     
 @sample
-hilbertIIR.input_uL = spl0;hilbertIIR.input_uR = spl1;
-hilbertIIR.input_iL = spl2;hilbertIIR.input_iR = spl3;
+hilbertIIR.input_uL = spl0 * ampMult;hilbertIIR.input_uR = spl1 * ampMult;
+hilbertIIR.input_iL = spl2 * ampMult;hilbertIIR.input_iR = spl3 * ampMult;
 spl0 = 0;spl1 = 0;spl2 = 0;spl3 = 0;
 
 hilbertIIR.dataidx = 0;
