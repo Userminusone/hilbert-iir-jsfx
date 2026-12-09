@@ -21,5 +21,5 @@ quadosc.v = spl5;
 
 cur0 = spl0 * quadosc.u - spl2 * quadosc.v; cur1 = spl1 * quadosc.u - spl3 * quadosc.v;
 cur2 = spl2 * quadosc.u + spl0 * quadosc.v; cur3 = spl3 * quadosc.u + spl1 * quadosc.v;
-spl0 = cur0;spl2 = cur2;
-spl1 = cur1;spl3 = cur3;
+spl0 = cur0;spl2 = cur2;spl4 = 1;
+spl1 = cur1;spl3 = cur3;spl5 = 0;

@@ -2,6 +2,7 @@ desc:Frequency Shift (Complex input) (Userminusone)
 
 slider1:freq=0<-2000, 2000, 0.0001>Frequency (Hz)
 slider2:freqfine=0<-40, 40, 0.000001>Fine Frequency (Hz)
+slider3:finescl=1<1,50,1>Fine Scale (x)
 
 in_pin:left real
 in_pin:right real
@@ -17,7 +18,7 @@ out_pin:deshift real
 out_pin:deshift imag
 
 @init
-freqtotal = freq + freqfine;
+freqtotal = freq + freqfine * finescl;
 // Variables under the quadosc namespace refer to Martin Vicanek's
 // hyperstable equi-amplitude quaderature oscillator
 quadosc.u = 1;
@@ -29,7 +30,7 @@ quadosc.k2 = 2*quadosc.k1/(1 + quadosc.k1 * quadosc.k1);
 lastfreq = freqtotal;
 
 @slider
-freqtotal = freq + freqfine;
+freqtotal = freq + freqfine * finescl;
 
 (lastfreq != freqtotal) ? (
   // Invnorm is probably usually close to one, but normalization on
