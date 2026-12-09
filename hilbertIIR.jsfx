@@ -9,6 +9,8 @@ in_pin:left real
 in_pin:right real
 in_pin:left imag (optional)
 in_pin:right imag (optional)
+in_pin:deshift real
+in_pin:deshift imag
 out_pin:left real
 out_pin:right real
 out_pin:left imag
