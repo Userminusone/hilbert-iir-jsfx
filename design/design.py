@@ -1,11 +1,14 @@
 """
-Designs a continous-time elliptic filter, shifts the results to make a Hilbert, and writing the results as a C++ struct
+Designs a continous-time elliptic filter, shifts the results to make a Hilbert, and writing the results as a C++ struct and a fully functional JSFX plugin
 """
 
-import numpy
-import scipy
-import scipy.signal
-import scipy.optimize
+# suppressed warnings because I can't be bothered to configure this repo
+# to recognize the venv directory on my end which does include these
+# packages, lol
+import numpy # pyright: ignore[reportMissingImports]
+import scipy # pyright: ignore[reportMissingImports]
+import scipy.signal # pyright: ignore[reportMissingImports]
+import scipy.optimize # pyright: ignore[reportMissingImports]
 
 # Original Coefficients:
 #
@@ -44,42 +47,90 @@ residue_coeffs *= 0.4157
 # as there wasn't much noticeable difference in the plot from doing so
 residue_direct *= 0
 
+
+
+
+# Helper variables for C++ output
+cpp_coeffs = ",\n\t\t".join([f'{{Sample({2*p.real:.16f}), Sample({2*p.imag:.16f})}}' for p in residue_coeffs])
+cpp_poles = ",\n\t\t".join([f'{{Sample({p.real:.16f}), Sample({p.imag:.16f})}}' for p in residue_poles])
+
 # Write the results out as a C++ class
-print("""template<typename Sample>
-struct HilbertIIRCoeffs {
-	static constexpr int order = %i;
-	std::array<std::complex<Sample>, order> coeffs{{
-		%s
-	}};
-	std::array<std::complex<Sample>, order> poles{{
-		%s
-	}};
-	Sample direct = %s;
-};"""%(
-	filter_order, # The original repo used astype(str) to interpolate the coefficients and poles,
-                # resulting in lack of ability to control significant digits.
-	",\n\t\t".join(["{Sample(%.16f), Sample(%.16f)}"%(2*p.real, 2*p.imag) for p in residue_coeffs]),
-	",\n\t\t".join(["{Sample(%.16f), Sample(%.16f)}"%(p.real, p.imag) for p in residue_poles]),
-	residue_direct[0].real
-))
+print(f'''template<typename Sample>
+struct HilbertIIRCoeffs {{
+	static constexpr int order = {filter_order};
+	std::array<std::complex<Sample>, order> coeffs{{{{
+		{cpp_coeffs}
+	}}}};
+	std::array<std::complex<Sample>, order> poles{{{{
+		{cpp_poles}
+	}}}};
+	Sample direct = {residue_direct[0].real:.16f};
+}};''')
 
-# Additionally write the results out as a block of JSFX code
-print("""//////////// BEGINNING OF DESIGN.PY COEFFICIENTS
-// make sure freemem is set to whatever free buffer index is available
-hilbertIIR.states = freemem;
-hilbertIIR.order = %i;
-hilbertIIR.bufPos = 0;
-loop(hilbertIIR.order * 4,   hilbertIIR.states[hilbertIIR.bufPos] = 0; hilbertIIR.bufPos += 1;   );
-hilbertIIR.coeffs = hilbertIIR.states + hilbertIIR.order * 4;
-hilbertIIR.poles = hilbertIIR.states + hilbertIIR.order * 6;
-freemem = hilbertIIR.states + hilbertIIR.order * 8;
 
-hilbertIIR.bufPos = 0; //// coeffs values
-%s
-hilbertIIR.bufPos = 0; //// poles values
-%s
-//////////// END OF DESIGN.PY COEFFICIENTS"""%(
-	filter_order,
-	"\n".join(["hilbertIIR.coeffs[hilbertIIR.bufPos] = %.16f; hilbertIIR.bufPos += 1; hilbertIIR.coeffs[hilbertIIR.bufPos] = %.16f; hilbertIIR.bufPos += 1;"%(2*p.real, 2*p.imag) for p in residue_coeffs]),
-	"\n".join(["hilbertIIR.poles[hilbertIIR.bufPos] = %.16f; hilbertIIR.bufPos += 1; hilbertIIR.poles[hilbertIIR.bufPos] = %.16f; hilbertIIR.bufPos += 1;"%(p.real, p.imag) for p in residue_poles])
-))
+
+# Helper variables for JSFX output
+residue_coeffs_w_idx = list(enumerate(residue_coeffs));
+residue_poles_w_idx = list(enumerate(residue_poles));
+jsfx_coeffs = "\n".join([f'hilbertIIR.coeffU{idx} = {2*p.real:.16f} * hilbertIIR.freqFactor; hilbertIIR.coeffI{idx} = {2*p.imag:.16f} * hilbertIIR.freqFactor;' for idx, p in residue_coeffs_w_idx])
+jsfx_poles = "".join([f'''
+hilbertIIR.polenorm = exp({p.real:.16f} * hilbertIIR.freqFactor);
+hilbertIIR.poleim = {p.imag:.16f} * hilbertIIR.freqFactor;
+hilbertIIR.poleU{idx} = hilbertIIR.polenorm * cos(hilbertIIR.poleim);
+hilbertIIR.poleI{idx} = hilbertIIR.polenorm * sin(hilbertIIR.poleim);''' for idx, p in residue_poles_w_idx])
+jsfx_states = "\n".join([f'hilbertIIR.state_uL{idx} = 0; hilbertIIR.state_uR{idx} = 0; hilbertIIR.state_iL{idx} = 0; hilbertIIR.state_iR{idx} = 0;' for idx, _ in residue_coeffs_w_idx])
+jsfx_filter_impl = "".join([f'''
+hilbertIIR.result_uL = hilbertIIR.state_uL{idx} * hilbertIIR.poleU{idx} - hilbertIIR.state_iL{idx} * hilbertIIR.poleI{idx} + hilbertIIR.input_uL * hilbertIIR.coeffU{idx} - hilbertIIR.input_iL * hilbertIIR.coeffI{idx};
+hilbertIIR.result_uR = hilbertIIR.state_uR{idx} * hilbertIIR.poleU{idx} - hilbertIIR.state_iR{idx} * hilbertIIR.poleI{idx} + hilbertIIR.input_uR * hilbertIIR.coeffU{idx} - hilbertIIR.input_iR * hilbertIIR.coeffI{idx};
+hilbertIIR.result_iL = hilbertIIR.state_uL{idx} * hilbertIIR.poleI{idx} + hilbertIIR.state_iL{idx} * hilbertIIR.poleU{idx} + hilbertIIR.input_uL * hilbertIIR.coeffI{idx} + hilbertIIR.input_iL * hilbertIIR.coeffU{idx};
+hilbertIIR.result_iR = hilbertIIR.state_uR{idx} * hilbertIIR.poleI{idx} + hilbertIIR.state_iR{idx} * hilbertIIR.poleU{idx} + hilbertIIR.input_uR * hilbertIIR.coeffI{idx} + hilbertIIR.input_iR * hilbertIIR.coeffU{idx};
+spl0 += hilbertIIR.result_uL;hilbertIIR.state_uL{idx} = hilbertIIR.result_uL;
+spl1 += hilbertIIR.result_uR;hilbertIIR.state_uR{idx} = hilbertIIR.result_uR;
+spl2 += hilbertIIR.result_iL;hilbertIIR.state_iL{idx} = hilbertIIR.result_iL;
+spl3 += hilbertIIR.result_iR;hilbertIIR.state_iR{idx} = hilbertIIR.result_iR;''' for idx, _ in residue_coeffs_w_idx])
+
+# Write the results out as a JSFX plugin with the
+# loop over each complex 1-pole unrolled, including
+# individual variables for each (as this is marginally
+# faster than buffer reads/writes in JSFX)
+print(f'''desc:hilbert IIR (14th order) (Signalsmith, Userminusone)
+// Note: this implementation prefixes all variables with "hilbertIIR." for namespacing
+// and refers to the real part of a complex number with the prefix "u" (for "unitary" or "unit")
+// to prevent confusion with the use of "r" as shorthand for "right" as in a left/right stereo pair
+slider1:instType=0<0, 1, 0{{Initial, Extra}}>Instance Type
+// The "deshift" output pins come in handy when the "Frequency Shift" and "Frequency De-Shift" plugins are used
+
+in_pin:left real
+in_pin:right real
+in_pin:left imag (optional)
+in_pin:right imag (optional)
+in_pin:deshift real
+in_pin:deshift imag
+out_pin:left real
+out_pin:right real
+out_pin:left imag
+out_pin:right imag
+out_pin:deshift real
+out_pin:deshift imag
+
+@init
+hilbertIIR.freqFactor = min(0.46, 20000/srate);
+
+
+
+{jsfx_coeffs}
+{jsfx_poles}
+
+{jsfx_states}
+
+
+
+@sample
+(instType < 1) ? (
+  spl0 *= 2;spl1 *= 2;spl2 *= 2;spl3 *= 2;spl4 = 1;spl5 = 0;
+);
+hilbertIIR.input_uL = spl0;hilbertIIR.input_uR = spl1;
+hilbertIIR.input_iL = spl2;hilbertIIR.input_iR = spl3;
+spl0 = 0;spl1 = 0;spl2 = 0;spl3 = 0;
+{jsfx_filter_impl}
+''')

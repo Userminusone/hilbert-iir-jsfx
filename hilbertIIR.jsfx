@@ -19,71 +19,99 @@ out_pin:deshift real
 out_pin:deshift imag
 
 @init
-freemem = 0;
 hilbertIIR.freqFactor = min(0.46, 20000/srate);
-hilbertIIR.states = 0;
 
-//////////// BEGINNING OF DESIGN.PY COEFFICIENTS
-// make sure freemem is set to whatever free buffer index is available
-hilbertIIR.states = freemem;
-hilbertIIR.order = 14;
-hilbertIIR.bufPos = 0;
-loop(hilbertIIR.order * 4,   hilbertIIR.states[hilbertIIR.bufPos] = 0; hilbertIIR.bufPos += 1;   );
-hilbertIIR.coeffs = hilbertIIR.states + hilbertIIR.order * 4;
-hilbertIIR.poles = hilbertIIR.states + hilbertIIR.order * 6;
-freemem = hilbertIIR.states + hilbertIIR.order * 8;
 
-hilbertIIR.bufPos = 0; //// coeffs values
-hilbertIIR.coeffs[hilbertIIR.bufPos] = 0.0027034085095361; hilbertIIR.bufPos += 1; hilbertIIR.coeffs[hilbertIIR.bufPos] = 0.0018172397392738; hilbertIIR.bufPos += 1;
-hilbertIIR.coeffs[hilbertIIR.bufPos] = -0.0042427835412366; hilbertIIR.bufPos += 1; hilbertIIR.coeffs[hilbertIIR.bufPos] = -0.0121410254311239; hilbertIIR.bufPos += 1;
-hilbertIIR.coeffs[hilbertIIR.bufPos] = -0.0119742315785636; hilbertIIR.bufPos += 1; hilbertIIR.coeffs[hilbertIIR.bufPos] = 0.0329683921062898; hilbertIIR.bufPos += 1;
-hilbertIIR.coeffs[hilbertIIR.bufPos] = 0.0701477920924674; hilbertIIR.bufPos += 1; hilbertIIR.coeffs[hilbertIIR.bufPos] = -0.0479285373581862; hilbertIIR.bufPos += 1;
-hilbertIIR.coeffs[hilbertIIR.bufPos] = -0.1939995170074163; hilbertIIR.bufPos += 1; hilbertIIR.coeffs[hilbertIIR.bufPos] = 0.0047883087648038; hilbertIIR.bufPos += 1;
-hilbertIIR.coeffs[hilbertIIR.bufPos] = 0.3632620273820212; hilbertIIR.bufPos += 1; hilbertIIR.coeffs[hilbertIIR.bufPos] = 0.2001307008842553; hilbertIIR.bufPos += 1;
-hilbertIIR.coeffs[hilbertIIR.bufPos] = -0.4448751969203491; hilbertIIR.bufPos += 1; hilbertIIR.coeffs[hilbertIIR.bufPos] = -0.6473704424734785; hilbertIIR.bufPos += 1;
-hilbertIIR.coeffs[hilbertIIR.bufPos] = 0.2551141210396727; hilbertIIR.bufPos += 1; hilbertIIR.coeffs[hilbertIIR.bufPos] = 1.1593923325957176; hilbertIIR.bufPos += 1;
-hilbertIIR.coeffs[hilbertIIR.bufPos] = 0.1499693862057322; hilbertIIR.bufPos += 1; hilbertIIR.coeffs[hilbertIIR.bufPos] = -1.2620109115579605; hilbertIIR.bufPos += 1;
-hilbertIIR.coeffs[hilbertIIR.bufPos] = -0.4372866880286320; hilbertIIR.bufPos += 1; hilbertIIR.coeffs[hilbertIIR.bufPos] = 0.8281877053770407; hilbertIIR.bufPos += 1;
-hilbertIIR.coeffs[hilbertIIR.bufPos] = 0.4213256427047793; hilbertIIR.bufPos += 1; hilbertIIR.coeffs[hilbertIIR.bufPos] = -0.3041761120506743; hilbertIIR.bufPos += 1;
-hilbertIIR.coeffs[hilbertIIR.bufPos] = -0.2389798355108974; hilbertIIR.bufPos += 1; hilbertIIR.coeffs[hilbertIIR.bufPos] = 0.0156295110941053; hilbertIIR.bufPos += 1;
-hilbertIIR.coeffs[hilbertIIR.bufPos] = 0.0766010131073101; hilbertIIR.bufPos += 1; hilbertIIR.coeffs[hilbertIIR.bufPos] = 0.0511027850887386; hilbertIIR.bufPos += 1;
-hilbertIIR.coeffs[hilbertIIR.bufPos] = -0.0082638847460798; hilbertIIR.bufPos += 1; hilbertIIR.coeffs[hilbertIIR.bufPos] = -0.0222474638250647; hilbertIIR.bufPos += 1;
-hilbertIIR.bufPos = 0; //// poles values
-hilbertIIR.poles[hilbertIIR.bufPos] = -0.0029404315483115; hilbertIIR.bufPos += 1; hilbertIIR.poles[hilbertIIR.bufPos] = 0.0099743212663553; hilbertIIR.bufPos += 1;
-hilbertIIR.poles[hilbertIIR.bufPos] = -0.0110250258972442; hilbertIIR.bufPos += 1; hilbertIIR.poles[hilbertIIR.bufPos] = 0.0186815012468972; hilbertIIR.bufPos += 1;
-hilbertIIR.poles[hilbertIIR.bufPos] = -0.0272873895726196; hilbertIIR.bufPos += 1; hilbertIIR.poles[hilbertIIR.bufPos] = 0.0426377303721218; hilbertIIR.bufPos += 1;
-hilbertIIR.poles[hilbertIIR.bufPos] = -0.0632167738577728; hilbertIIR.bufPos += 1; hilbertIIR.poles[hilbertIIR.bufPos] = 0.0996303574527802; hilbertIIR.bufPos += 1;
-hilbertIIR.poles[hilbertIIR.bufPos] = -0.1416264677446674; hilbertIIR.bufPos += 1; hilbertIIR.poles[hilbertIIR.bufPos] = 0.2306926204075354; hilbertIIR.bufPos += 1;
-hilbertIIR.poles[hilbertIIR.bufPos] = -0.3002267381448392; hilbertIIR.bufPos += 1; hilbertIIR.poles[hilbertIIR.bufPos] = 0.5229622773567568; hilbertIIR.bufPos += 1;
-hilbertIIR.poles[hilbertIIR.bufPos] = -0.5669258279816275; hilbertIIR.bufPos += 1; hilbertIIR.poles[hilbertIIR.bufPos] = 1.1323516870351469; hilbertIIR.bufPos += 1;
-hilbertIIR.poles[hilbertIIR.bufPos] = -0.8568020439851168; hilbertIIR.bufPos += 1; hilbertIIR.poles[hilbertIIR.bufPos] = 2.2180271277734898; hilbertIIR.bufPos += 1;
-hilbertIIR.poles[hilbertIIR.bufPos] = -0.9199804423568866; hilbertIIR.bufPos += 1; hilbertIIR.poles[hilbertIIR.bufPos] = 3.6481293156671435; hilbertIIR.bufPos += 1;
-hilbertIIR.poles[hilbertIIR.bufPos] = -0.6835018259456233; hilbertIIR.bufPos += 1; hilbertIIR.poles[hilbertIIR.bufPos] = 4.9048418685534836; hilbertIIR.bufPos += 1;
-hilbertIIR.poles[hilbertIIR.bufPos] = -0.3866704210179130; hilbertIIR.bufPos += 1; hilbertIIR.poles[hilbertIIR.bufPos] = 5.6797206005950160; hilbertIIR.bufPos += 1;
-hilbertIIR.poles[hilbertIIR.bufPos] = -0.1863137878726300; hilbertIIR.bufPos += 1; hilbertIIR.poles[hilbertIIR.bufPos] = 6.0662730765504884; hilbertIIR.bufPos += 1;
-hilbertIIR.poles[hilbertIIR.bufPos] = -0.0789373252119298; hilbertIIR.bufPos += 1; hilbertIIR.poles[hilbertIIR.bufPos] = 6.2378968683383222; hilbertIIR.bufPos += 1;
-hilbertIIR.poles[hilbertIIR.bufPos] = -0.0214232042637690; hilbertIIR.bufPos += 1; hilbertIIR.poles[hilbertIIR.bufPos] = 6.3015876132773680; hilbertIIR.bufPos += 1;
-//////////// END OF DESIGN.PY COEFFICIENTS
 
-// impulse invariance
-hilbertIIR.curidx = 0;
-loop(hilbertIIR.order,
-  hilbertIIR.coeffs[hilbertIIR.curidx] *= hilbertIIR.freqFactor;
-  hilbertIIR.coeffs[hilbertIIR.curidx + 1] *= hilbertIIR.freqFactor;
-  
-  hilbertIIR.hilbertIIR.poleIm = hilbertIIR.poles[hilbertIIR.curidx + 1] * hilbertIIR.freqFactor;
-  hilbertIIR.polenorm = exp(hilbertIIR.poles[hilbertIIR.curidx] * hilbertIIR.freqFactor);
-  hilbertIIR.polecos = cos(hilbertIIR.hilbertIIR.poleIm);
-  hilbertIIR.polesin = sin(hilbertIIR.hilbertIIR.poleIm);
-  
-  hilbertIIR.poles[hilbertIIR.curidx] = hilbertIIR.polenorm * hilbertIIR.polecos;
-  hilbertIIR.poles[hilbertIIR.curidx + 1] = hilbertIIR.polenorm * hilbertIIR.polesin;
-  
-  
-  hilbertIIR.curidx += 2;
-);
+hilbertIIR.coeffU0 = 0.0027034085095361 * hilbertIIR.freqFactor; hilbertIIR.coeffI0 = 0.0018172397392738 * hilbertIIR.freqFactor;
+hilbertIIR.coeffU1 = -0.0042427835412366 * hilbertIIR.freqFactor; hilbertIIR.coeffI1 = -0.0121410254311239 * hilbertIIR.freqFactor;
+hilbertIIR.coeffU2 = -0.0119742315785636 * hilbertIIR.freqFactor; hilbertIIR.coeffI2 = 0.0329683921062898 * hilbertIIR.freqFactor;
+hilbertIIR.coeffU3 = 0.0701477920924674 * hilbertIIR.freqFactor; hilbertIIR.coeffI3 = -0.0479285373581862 * hilbertIIR.freqFactor;
+hilbertIIR.coeffU4 = -0.1939995170074163 * hilbertIIR.freqFactor; hilbertIIR.coeffI4 = 0.0047883087648038 * hilbertIIR.freqFactor;
+hilbertIIR.coeffU5 = 0.3632620273820212 * hilbertIIR.freqFactor; hilbertIIR.coeffI5 = 0.2001307008842553 * hilbertIIR.freqFactor;
+hilbertIIR.coeffU6 = -0.4448751969203491 * hilbertIIR.freqFactor; hilbertIIR.coeffI6 = -0.6473704424734785 * hilbertIIR.freqFactor;
+hilbertIIR.coeffU7 = 0.2551141210396727 * hilbertIIR.freqFactor; hilbertIIR.coeffI7 = 1.1593923325957176 * hilbertIIR.freqFactor;
+hilbertIIR.coeffU8 = 0.1499693862057322 * hilbertIIR.freqFactor; hilbertIIR.coeffI8 = -1.2620109115579605 * hilbertIIR.freqFactor;
+hilbertIIR.coeffU9 = -0.4372866880286320 * hilbertIIR.freqFactor; hilbertIIR.coeffI9 = 0.8281877053770407 * hilbertIIR.freqFactor;
+hilbertIIR.coeffU10 = 0.4213256427047793 * hilbertIIR.freqFactor; hilbertIIR.coeffI10 = -0.3041761120506743 * hilbertIIR.freqFactor;
+hilbertIIR.coeffU11 = -0.2389798355108974 * hilbertIIR.freqFactor; hilbertIIR.coeffI11 = 0.0156295110941053 * hilbertIIR.freqFactor;
+hilbertIIR.coeffU12 = 0.0766010131073101 * hilbertIIR.freqFactor; hilbertIIR.coeffI12 = 0.0511027850887386 * hilbertIIR.freqFactor;
+hilbertIIR.coeffU13 = -0.0082638847460798 * hilbertIIR.freqFactor; hilbertIIR.coeffI13 = -0.0222474638250647 * hilbertIIR.freqFactor;
 
-    
+hilbertIIR.polenorm = exp(-0.0029404315483115 * hilbertIIR.freqFactor);
+hilbertIIR.poleim = 0.0099743212663553 * hilbertIIR.freqFactor;
+hilbertIIR.poleU0 = hilbertIIR.polenorm * cos(hilbertIIR.poleim);
+hilbertIIR.poleI0 = hilbertIIR.polenorm * sin(hilbertIIR.poleim);
+hilbertIIR.polenorm = exp(-0.0110250258972442 * hilbertIIR.freqFactor);
+hilbertIIR.poleim = 0.0186815012468972 * hilbertIIR.freqFactor;
+hilbertIIR.poleU1 = hilbertIIR.polenorm * cos(hilbertIIR.poleim);
+hilbertIIR.poleI1 = hilbertIIR.polenorm * sin(hilbertIIR.poleim);
+hilbertIIR.polenorm = exp(-0.0272873895726196 * hilbertIIR.freqFactor);
+hilbertIIR.poleim = 0.0426377303721218 * hilbertIIR.freqFactor;
+hilbertIIR.poleU2 = hilbertIIR.polenorm * cos(hilbertIIR.poleim);
+hilbertIIR.poleI2 = hilbertIIR.polenorm * sin(hilbertIIR.poleim);
+hilbertIIR.polenorm = exp(-0.0632167738577728 * hilbertIIR.freqFactor);
+hilbertIIR.poleim = 0.0996303574527802 * hilbertIIR.freqFactor;
+hilbertIIR.poleU3 = hilbertIIR.polenorm * cos(hilbertIIR.poleim);
+hilbertIIR.poleI3 = hilbertIIR.polenorm * sin(hilbertIIR.poleim);
+hilbertIIR.polenorm = exp(-0.1416264677446674 * hilbertIIR.freqFactor);
+hilbertIIR.poleim = 0.2306926204075354 * hilbertIIR.freqFactor;
+hilbertIIR.poleU4 = hilbertIIR.polenorm * cos(hilbertIIR.poleim);
+hilbertIIR.poleI4 = hilbertIIR.polenorm * sin(hilbertIIR.poleim);
+hilbertIIR.polenorm = exp(-0.3002267381448392 * hilbertIIR.freqFactor);
+hilbertIIR.poleim = 0.5229622773567568 * hilbertIIR.freqFactor;
+hilbertIIR.poleU5 = hilbertIIR.polenorm * cos(hilbertIIR.poleim);
+hilbertIIR.poleI5 = hilbertIIR.polenorm * sin(hilbertIIR.poleim);
+hilbertIIR.polenorm = exp(-0.5669258279816275 * hilbertIIR.freqFactor);
+hilbertIIR.poleim = 1.1323516870351469 * hilbertIIR.freqFactor;
+hilbertIIR.poleU6 = hilbertIIR.polenorm * cos(hilbertIIR.poleim);
+hilbertIIR.poleI6 = hilbertIIR.polenorm * sin(hilbertIIR.poleim);
+hilbertIIR.polenorm = exp(-0.8568020439851168 * hilbertIIR.freqFactor);
+hilbertIIR.poleim = 2.2180271277734898 * hilbertIIR.freqFactor;
+hilbertIIR.poleU7 = hilbertIIR.polenorm * cos(hilbertIIR.poleim);
+hilbertIIR.poleI7 = hilbertIIR.polenorm * sin(hilbertIIR.poleim);
+hilbertIIR.polenorm = exp(-0.9199804423568866 * hilbertIIR.freqFactor);
+hilbertIIR.poleim = 3.6481293156671435 * hilbertIIR.freqFactor;
+hilbertIIR.poleU8 = hilbertIIR.polenorm * cos(hilbertIIR.poleim);
+hilbertIIR.poleI8 = hilbertIIR.polenorm * sin(hilbertIIR.poleim);
+hilbertIIR.polenorm = exp(-0.6835018259456233 * hilbertIIR.freqFactor);
+hilbertIIR.poleim = 4.9048418685534836 * hilbertIIR.freqFactor;
+hilbertIIR.poleU9 = hilbertIIR.polenorm * cos(hilbertIIR.poleim);
+hilbertIIR.poleI9 = hilbertIIR.polenorm * sin(hilbertIIR.poleim);
+hilbertIIR.polenorm = exp(-0.3866704210179130 * hilbertIIR.freqFactor);
+hilbertIIR.poleim = 5.6797206005950160 * hilbertIIR.freqFactor;
+hilbertIIR.poleU10 = hilbertIIR.polenorm * cos(hilbertIIR.poleim);
+hilbertIIR.poleI10 = hilbertIIR.polenorm * sin(hilbertIIR.poleim);
+hilbertIIR.polenorm = exp(-0.1863137878726300 * hilbertIIR.freqFactor);
+hilbertIIR.poleim = 6.0662730765504884 * hilbertIIR.freqFactor;
+hilbertIIR.poleU11 = hilbertIIR.polenorm * cos(hilbertIIR.poleim);
+hilbertIIR.poleI11 = hilbertIIR.polenorm * sin(hilbertIIR.poleim);
+hilbertIIR.polenorm = exp(-0.0789373252119298 * hilbertIIR.freqFactor);
+hilbertIIR.poleim = 6.2378968683383222 * hilbertIIR.freqFactor;
+hilbertIIR.poleU12 = hilbertIIR.polenorm * cos(hilbertIIR.poleim);
+hilbertIIR.poleI12 = hilbertIIR.polenorm * sin(hilbertIIR.poleim);
+hilbertIIR.polenorm = exp(-0.0214232042637690 * hilbertIIR.freqFactor);
+hilbertIIR.poleim = 6.3015876132773680 * hilbertIIR.freqFactor;
+hilbertIIR.poleU13 = hilbertIIR.polenorm * cos(hilbertIIR.poleim);
+hilbertIIR.poleI13 = hilbertIIR.polenorm * sin(hilbertIIR.poleim);
+
+hilbertIIR.state_uL0 = 0; hilbertIIR.state_uR0 = 0; hilbertIIR.state_iL0 = 0; hilbertIIR.state_iR0 = 0;
+hilbertIIR.state_uL1 = 0; hilbertIIR.state_uR1 = 0; hilbertIIR.state_iL1 = 0; hilbertIIR.state_iR1 = 0;
+hilbertIIR.state_uL2 = 0; hilbertIIR.state_uR2 = 0; hilbertIIR.state_iL2 = 0; hilbertIIR.state_iR2 = 0;
+hilbertIIR.state_uL3 = 0; hilbertIIR.state_uR3 = 0; hilbertIIR.state_iL3 = 0; hilbertIIR.state_iR3 = 0;
+hilbertIIR.state_uL4 = 0; hilbertIIR.state_uR4 = 0; hilbertIIR.state_iL4 = 0; hilbertIIR.state_iR4 = 0;
+hilbertIIR.state_uL5 = 0; hilbertIIR.state_uR5 = 0; hilbertIIR.state_iL5 = 0; hilbertIIR.state_iR5 = 0;
+hilbertIIR.state_uL6 = 0; hilbertIIR.state_uR6 = 0; hilbertIIR.state_iL6 = 0; hilbertIIR.state_iR6 = 0;
+hilbertIIR.state_uL7 = 0; hilbertIIR.state_uR7 = 0; hilbertIIR.state_iL7 = 0; hilbertIIR.state_iR7 = 0;
+hilbertIIR.state_uL8 = 0; hilbertIIR.state_uR8 = 0; hilbertIIR.state_iL8 = 0; hilbertIIR.state_iR8 = 0;
+hilbertIIR.state_uL9 = 0; hilbertIIR.state_uR9 = 0; hilbertIIR.state_iL9 = 0; hilbertIIR.state_iR9 = 0;
+hilbertIIR.state_uL10 = 0; hilbertIIR.state_uR10 = 0; hilbertIIR.state_iL10 = 0; hilbertIIR.state_iR10 = 0;
+hilbertIIR.state_uL11 = 0; hilbertIIR.state_uR11 = 0; hilbertIIR.state_iL11 = 0; hilbertIIR.state_iR11 = 0;
+hilbertIIR.state_uL12 = 0; hilbertIIR.state_uR12 = 0; hilbertIIR.state_iL12 = 0; hilbertIIR.state_iR12 = 0;
+hilbertIIR.state_uL13 = 0; hilbertIIR.state_uR13 = 0; hilbertIIR.state_iL13 = 0; hilbertIIR.state_iR13 = 0;
+
+
+
 @sample
 (instType < 1) ? (
   spl0 *= 2;spl1 *= 2;spl2 *= 2;spl3 *= 2;spl4 = 1;spl5 = 0;
@@ -92,23 +120,115 @@ hilbertIIR.input_uL = spl0;hilbertIIR.input_uR = spl1;
 hilbertIIR.input_iL = spl2;hilbertIIR.input_iR = spl3;
 spl0 = 0;spl1 = 0;spl2 = 0;spl3 = 0;
 
-hilbertIIR.dataidx = 0;
-loop(hilbertIIR.order,
-  hilbertIIR.poleU = hilbertIIR.poles[hilbertIIR.dataidx];hilbertIIR.poleI = hilbertIIR.poles[hilbertIIR.dataidx + 1];
-  hilbertIIR.coeffU = hilbertIIR.coeffs[hilbertIIR.dataidx];hilbertIIR.coeffI = hilbertIIR.coeffs[hilbertIIR.dataidx + 1];
-  hilbertIIR.stateidx = 2 * hilbertIIR.dataidx;
-  hilbertIIR.state_uL = hilbertIIR.states[hilbertIIR.stateidx    ];hilbertIIR.state_uR = hilbertIIR.states[hilbertIIR.stateidx + 1];
-  hilbertIIR.state_iL = hilbertIIR.states[hilbertIIR.stateidx + 2];hilbertIIR.state_iR = hilbertIIR.states[hilbertIIR.stateidx + 3];
-  
-  result_uL = hilbertIIR.state_uL * hilbertIIR.poleU - hilbertIIR.state_iL * hilbertIIR.poleI + hilbertIIR.input_uL * hilbertIIR.coeffU - hilbertIIR.input_iL * hilbertIIR.coeffI;
-  result_uR = hilbertIIR.state_uR * hilbertIIR.poleU - hilbertIIR.state_iR * hilbertIIR.poleI + hilbertIIR.input_uR * hilbertIIR.coeffU - hilbertIIR.input_iR * hilbertIIR.coeffI;
-  result_iL = hilbertIIR.state_uL * hilbertIIR.poleI + hilbertIIR.state_iL * hilbertIIR.poleU + hilbertIIR.input_uL * hilbertIIR.coeffI + hilbertIIR.input_iL * hilbertIIR.coeffU;
-  result_iR = hilbertIIR.state_uR * hilbertIIR.poleI + hilbertIIR.state_iR * hilbertIIR.poleU + hilbertIIR.input_uR * hilbertIIR.coeffI + hilbertIIR.input_iR * hilbertIIR.coeffU;
-
-  spl0 += result_uL;hilbertIIR.states[hilbertIIR.stateidx    ] = result_uL;
-  spl1 += result_uR;hilbertIIR.states[hilbertIIR.stateidx + 1] = result_uR;
-  spl2 += result_iL;hilbertIIR.states[hilbertIIR.stateidx + 2] = result_iL;
-  spl3 += result_iR;hilbertIIR.states[hilbertIIR.stateidx + 3] = result_iR;
-  
-  hilbertIIR.dataidx += 2;
-); 
+hilbertIIR.result_uL = hilbertIIR.state_uL0 * hilbertIIR.poleU0 - hilbertIIR.state_iL0 * hilbertIIR.poleI0 + hilbertIIR.input_uL * hilbertIIR.coeffU0 - hilbertIIR.input_iL * hilbertIIR.coeffI0;
+hilbertIIR.result_uR = hilbertIIR.state_uR0 * hilbertIIR.poleU0 - hilbertIIR.state_iR0 * hilbertIIR.poleI0 + hilbertIIR.input_uR * hilbertIIR.coeffU0 - hilbertIIR.input_iR * hilbertIIR.coeffI0;
+hilbertIIR.result_iL = hilbertIIR.state_uL0 * hilbertIIR.poleI0 + hilbertIIR.state_iL0 * hilbertIIR.poleU0 + hilbertIIR.input_uL * hilbertIIR.coeffI0 + hilbertIIR.input_iL * hilbertIIR.coeffU0;
+hilbertIIR.result_iR = hilbertIIR.state_uR0 * hilbertIIR.poleI0 + hilbertIIR.state_iR0 * hilbertIIR.poleU0 + hilbertIIR.input_uR * hilbertIIR.coeffI0 + hilbertIIR.input_iR * hilbertIIR.coeffU0;
+spl0 += hilbertIIR.result_uL;hilbertIIR.state_uL0 = hilbertIIR.result_uL;
+spl1 += hilbertIIR.result_uR;hilbertIIR.state_uR0 = hilbertIIR.result_uR;
+spl2 += hilbertIIR.result_iL;hilbertIIR.state_iL0 = hilbertIIR.result_iL;
+spl3 += hilbertIIR.result_iR;hilbertIIR.state_iR0 = hilbertIIR.result_iR;
+hilbertIIR.result_uL = hilbertIIR.state_uL1 * hilbertIIR.poleU1 - hilbertIIR.state_iL1 * hilbertIIR.poleI1 + hilbertIIR.input_uL * hilbertIIR.coeffU1 - hilbertIIR.input_iL * hilbertIIR.coeffI1;
+hilbertIIR.result_uR = hilbertIIR.state_uR1 * hilbertIIR.poleU1 - hilbertIIR.state_iR1 * hilbertIIR.poleI1 + hilbertIIR.input_uR * hilbertIIR.coeffU1 - hilbertIIR.input_iR * hilbertIIR.coeffI1;
+hilbertIIR.result_iL = hilbertIIR.state_uL1 * hilbertIIR.poleI1 + hilbertIIR.state_iL1 * hilbertIIR.poleU1 + hilbertIIR.input_uL * hilbertIIR.coeffI1 + hilbertIIR.input_iL * hilbertIIR.coeffU1;
+hilbertIIR.result_iR = hilbertIIR.state_uR1 * hilbertIIR.poleI1 + hilbertIIR.state_iR1 * hilbertIIR.poleU1 + hilbertIIR.input_uR * hilbertIIR.coeffI1 + hilbertIIR.input_iR * hilbertIIR.coeffU1;
+spl0 += hilbertIIR.result_uL;hilbertIIR.state_uL1 = hilbertIIR.result_uL;
+spl1 += hilbertIIR.result_uR;hilbertIIR.state_uR1 = hilbertIIR.result_uR;
+spl2 += hilbertIIR.result_iL;hilbertIIR.state_iL1 = hilbertIIR.result_iL;
+spl3 += hilbertIIR.result_iR;hilbertIIR.state_iR1 = hilbertIIR.result_iR;
+hilbertIIR.result_uL = hilbertIIR.state_uL2 * hilbertIIR.poleU2 - hilbertIIR.state_iL2 * hilbertIIR.poleI2 + hilbertIIR.input_uL * hilbertIIR.coeffU2 - hilbertIIR.input_iL * hilbertIIR.coeffI2;
+hilbertIIR.result_uR = hilbertIIR.state_uR2 * hilbertIIR.poleU2 - hilbertIIR.state_iR2 * hilbertIIR.poleI2 + hilbertIIR.input_uR * hilbertIIR.coeffU2 - hilbertIIR.input_iR * hilbertIIR.coeffI2;
+hilbertIIR.result_iL = hilbertIIR.state_uL2 * hilbertIIR.poleI2 + hilbertIIR.state_iL2 * hilbertIIR.poleU2 + hilbertIIR.input_uL * hilbertIIR.coeffI2 + hilbertIIR.input_iL * hilbertIIR.coeffU2;
+hilbertIIR.result_iR = hilbertIIR.state_uR2 * hilbertIIR.poleI2 + hilbertIIR.state_iR2 * hilbertIIR.poleU2 + hilbertIIR.input_uR * hilbertIIR.coeffI2 + hilbertIIR.input_iR * hilbertIIR.coeffU2;
+spl0 += hilbertIIR.result_uL;hilbertIIR.state_uL2 = hilbertIIR.result_uL;
+spl1 += hilbertIIR.result_uR;hilbertIIR.state_uR2 = hilbertIIR.result_uR;
+spl2 += hilbertIIR.result_iL;hilbertIIR.state_iL2 = hilbertIIR.result_iL;
+spl3 += hilbertIIR.result_iR;hilbertIIR.state_iR2 = hilbertIIR.result_iR;
+hilbertIIR.result_uL = hilbertIIR.state_uL3 * hilbertIIR.poleU3 - hilbertIIR.state_iL3 * hilbertIIR.poleI3 + hilbertIIR.input_uL * hilbertIIR.coeffU3 - hilbertIIR.input_iL * hilbertIIR.coeffI3;
+hilbertIIR.result_uR = hilbertIIR.state_uR3 * hilbertIIR.poleU3 - hilbertIIR.state_iR3 * hilbertIIR.poleI3 + hilbertIIR.input_uR * hilbertIIR.coeffU3 - hilbertIIR.input_iR * hilbertIIR.coeffI3;
+hilbertIIR.result_iL = hilbertIIR.state_uL3 * hilbertIIR.poleI3 + hilbertIIR.state_iL3 * hilbertIIR.poleU3 + hilbertIIR.input_uL * hilbertIIR.coeffI3 + hilbertIIR.input_iL * hilbertIIR.coeffU3;
+hilbertIIR.result_iR = hilbertIIR.state_uR3 * hilbertIIR.poleI3 + hilbertIIR.state_iR3 * hilbertIIR.poleU3 + hilbertIIR.input_uR * hilbertIIR.coeffI3 + hilbertIIR.input_iR * hilbertIIR.coeffU3;
+spl0 += hilbertIIR.result_uL;hilbertIIR.state_uL3 = hilbertIIR.result_uL;
+spl1 += hilbertIIR.result_uR;hilbertIIR.state_uR3 = hilbertIIR.result_uR;
+spl2 += hilbertIIR.result_iL;hilbertIIR.state_iL3 = hilbertIIR.result_iL;
+spl3 += hilbertIIR.result_iR;hilbertIIR.state_iR3 = hilbertIIR.result_iR;
+hilbertIIR.result_uL = hilbertIIR.state_uL4 * hilbertIIR.poleU4 - hilbertIIR.state_iL4 * hilbertIIR.poleI4 + hilbertIIR.input_uL * hilbertIIR.coeffU4 - hilbertIIR.input_iL * hilbertIIR.coeffI4;
+hilbertIIR.result_uR = hilbertIIR.state_uR4 * hilbertIIR.poleU4 - hilbertIIR.state_iR4 * hilbertIIR.poleI4 + hilbertIIR.input_uR * hilbertIIR.coeffU4 - hilbertIIR.input_iR * hilbertIIR.coeffI4;
+hilbertIIR.result_iL = hilbertIIR.state_uL4 * hilbertIIR.poleI4 + hilbertIIR.state_iL4 * hilbertIIR.poleU4 + hilbertIIR.input_uL * hilbertIIR.coeffI4 + hilbertIIR.input_iL * hilbertIIR.coeffU4;
+hilbertIIR.result_iR = hilbertIIR.state_uR4 * hilbertIIR.poleI4 + hilbertIIR.state_iR4 * hilbertIIR.poleU4 + hilbertIIR.input_uR * hilbertIIR.coeffI4 + hilbertIIR.input_iR * hilbertIIR.coeffU4;
+spl0 += hilbertIIR.result_uL;hilbertIIR.state_uL4 = hilbertIIR.result_uL;
+spl1 += hilbertIIR.result_uR;hilbertIIR.state_uR4 = hilbertIIR.result_uR;
+spl2 += hilbertIIR.result_iL;hilbertIIR.state_iL4 = hilbertIIR.result_iL;
+spl3 += hilbertIIR.result_iR;hilbertIIR.state_iR4 = hilbertIIR.result_iR;
+hilbertIIR.result_uL = hilbertIIR.state_uL5 * hilbertIIR.poleU5 - hilbertIIR.state_iL5 * hilbertIIR.poleI5 + hilbertIIR.input_uL * hilbertIIR.coeffU5 - hilbertIIR.input_iL * hilbertIIR.coeffI5;
+hilbertIIR.result_uR = hilbertIIR.state_uR5 * hilbertIIR.poleU5 - hilbertIIR.state_iR5 * hilbertIIR.poleI5 + hilbertIIR.input_uR * hilbertIIR.coeffU5 - hilbertIIR.input_iR * hilbertIIR.coeffI5;
+hilbertIIR.result_iL = hilbertIIR.state_uL5 * hilbertIIR.poleI5 + hilbertIIR.state_iL5 * hilbertIIR.poleU5 + hilbertIIR.input_uL * hilbertIIR.coeffI5 + hilbertIIR.input_iL * hilbertIIR.coeffU5;
+hilbertIIR.result_iR = hilbertIIR.state_uR5 * hilbertIIR.poleI5 + hilbertIIR.state_iR5 * hilbertIIR.poleU5 + hilbertIIR.input_uR * hilbertIIR.coeffI5 + hilbertIIR.input_iR * hilbertIIR.coeffU5;
+spl0 += hilbertIIR.result_uL;hilbertIIR.state_uL5 = hilbertIIR.result_uL;
+spl1 += hilbertIIR.result_uR;hilbertIIR.state_uR5 = hilbertIIR.result_uR;
+spl2 += hilbertIIR.result_iL;hilbertIIR.state_iL5 = hilbertIIR.result_iL;
+spl3 += hilbertIIR.result_iR;hilbertIIR.state_iR5 = hilbertIIR.result_iR;
+hilbertIIR.result_uL = hilbertIIR.state_uL6 * hilbertIIR.poleU6 - hilbertIIR.state_iL6 * hilbertIIR.poleI6 + hilbertIIR.input_uL * hilbertIIR.coeffU6 - hilbertIIR.input_iL * hilbertIIR.coeffI6;
+hilbertIIR.result_uR = hilbertIIR.state_uR6 * hilbertIIR.poleU6 - hilbertIIR.state_iR6 * hilbertIIR.poleI6 + hilbertIIR.input_uR * hilbertIIR.coeffU6 - hilbertIIR.input_iR * hilbertIIR.coeffI6;
+hilbertIIR.result_iL = hilbertIIR.state_uL6 * hilbertIIR.poleI6 + hilbertIIR.state_iL6 * hilbertIIR.poleU6 + hilbertIIR.input_uL * hilbertIIR.coeffI6 + hilbertIIR.input_iL * hilbertIIR.coeffU6;
+hilbertIIR.result_iR = hilbertIIR.state_uR6 * hilbertIIR.poleI6 + hilbertIIR.state_iR6 * hilbertIIR.poleU6 + hilbertIIR.input_uR * hilbertIIR.coeffI6 + hilbertIIR.input_iR * hilbertIIR.coeffU6;
+spl0 += hilbertIIR.result_uL;hilbertIIR.state_uL6 = hilbertIIR.result_uL;
+spl1 += hilbertIIR.result_uR;hilbertIIR.state_uR6 = hilbertIIR.result_uR;
+spl2 += hilbertIIR.result_iL;hilbertIIR.state_iL6 = hilbertIIR.result_iL;
+spl3 += hilbertIIR.result_iR;hilbertIIR.state_iR6 = hilbertIIR.result_iR;
+hilbertIIR.result_uL = hilbertIIR.state_uL7 * hilbertIIR.poleU7 - hilbertIIR.state_iL7 * hilbertIIR.poleI7 + hilbertIIR.input_uL * hilbertIIR.coeffU7 - hilbertIIR.input_iL * hilbertIIR.coeffI7;
+hilbertIIR.result_uR = hilbertIIR.state_uR7 * hilbertIIR.poleU7 - hilbertIIR.state_iR7 * hilbertIIR.poleI7 + hilbertIIR.input_uR * hilbertIIR.coeffU7 - hilbertIIR.input_iR * hilbertIIR.coeffI7;
+hilbertIIR.result_iL = hilbertIIR.state_uL7 * hilbertIIR.poleI7 + hilbertIIR.state_iL7 * hilbertIIR.poleU7 + hilbertIIR.input_uL * hilbertIIR.coeffI7 + hilbertIIR.input_iL * hilbertIIR.coeffU7;
+hilbertIIR.result_iR = hilbertIIR.state_uR7 * hilbertIIR.poleI7 + hilbertIIR.state_iR7 * hilbertIIR.poleU7 + hilbertIIR.input_uR * hilbertIIR.coeffI7 + hilbertIIR.input_iR * hilbertIIR.coeffU7;
+spl0 += hilbertIIR.result_uL;hilbertIIR.state_uL7 = hilbertIIR.result_uL;
+spl1 += hilbertIIR.result_uR;hilbertIIR.state_uR7 = hilbertIIR.result_uR;
+spl2 += hilbertIIR.result_iL;hilbertIIR.state_iL7 = hilbertIIR.result_iL;
+spl3 += hilbertIIR.result_iR;hilbertIIR.state_iR7 = hilbertIIR.result_iR;
+hilbertIIR.result_uL = hilbertIIR.state_uL8 * hilbertIIR.poleU8 - hilbertIIR.state_iL8 * hilbertIIR.poleI8 + hilbertIIR.input_uL * hilbertIIR.coeffU8 - hilbertIIR.input_iL * hilbertIIR.coeffI8;
+hilbertIIR.result_uR = hilbertIIR.state_uR8 * hilbertIIR.poleU8 - hilbertIIR.state_iR8 * hilbertIIR.poleI8 + hilbertIIR.input_uR * hilbertIIR.coeffU8 - hilbertIIR.input_iR * hilbertIIR.coeffI8;
+hilbertIIR.result_iL = hilbertIIR.state_uL8 * hilbertIIR.poleI8 + hilbertIIR.state_iL8 * hilbertIIR.poleU8 + hilbertIIR.input_uL * hilbertIIR.coeffI8 + hilbertIIR.input_iL * hilbertIIR.coeffU8;
+hilbertIIR.result_iR = hilbertIIR.state_uR8 * hilbertIIR.poleI8 + hilbertIIR.state_iR8 * hilbertIIR.poleU8 + hilbertIIR.input_uR * hilbertIIR.coeffI8 + hilbertIIR.input_iR * hilbertIIR.coeffU8;
+spl0 += hilbertIIR.result_uL;hilbertIIR.state_uL8 = hilbertIIR.result_uL;
+spl1 += hilbertIIR.result_uR;hilbertIIR.state_uR8 = hilbertIIR.result_uR;
+spl2 += hilbertIIR.result_iL;hilbertIIR.state_iL8 = hilbertIIR.result_iL;
+spl3 += hilbertIIR.result_iR;hilbertIIR.state_iR8 = hilbertIIR.result_iR;
+hilbertIIR.result_uL = hilbertIIR.state_uL9 * hilbertIIR.poleU9 - hilbertIIR.state_iL9 * hilbertIIR.poleI9 + hilbertIIR.input_uL * hilbertIIR.coeffU9 - hilbertIIR.input_iL * hilbertIIR.coeffI9;
+hilbertIIR.result_uR = hilbertIIR.state_uR9 * hilbertIIR.poleU9 - hilbertIIR.state_iR9 * hilbertIIR.poleI9 + hilbertIIR.input_uR * hilbertIIR.coeffU9 - hilbertIIR.input_iR * hilbertIIR.coeffI9;
+hilbertIIR.result_iL = hilbertIIR.state_uL9 * hilbertIIR.poleI9 + hilbertIIR.state_iL9 * hilbertIIR.poleU9 + hilbertIIR.input_uL * hilbertIIR.coeffI9 + hilbertIIR.input_iL * hilbertIIR.coeffU9;
+hilbertIIR.result_iR = hilbertIIR.state_uR9 * hilbertIIR.poleI9 + hilbertIIR.state_iR9 * hilbertIIR.poleU9 + hilbertIIR.input_uR * hilbertIIR.coeffI9 + hilbertIIR.input_iR * hilbertIIR.coeffU9;
+spl0 += hilbertIIR.result_uL;hilbertIIR.state_uL9 = hilbertIIR.result_uL;
+spl1 += hilbertIIR.result_uR;hilbertIIR.state_uR9 = hilbertIIR.result_uR;
+spl2 += hilbertIIR.result_iL;hilbertIIR.state_iL9 = hilbertIIR.result_iL;
+spl3 += hilbertIIR.result_iR;hilbertIIR.state_iR9 = hilbertIIR.result_iR;
+hilbertIIR.result_uL = hilbertIIR.state_uL10 * hilbertIIR.poleU10 - hilbertIIR.state_iL10 * hilbertIIR.poleI10 + hilbertIIR.input_uL * hilbertIIR.coeffU10 - hilbertIIR.input_iL * hilbertIIR.coeffI10;
+hilbertIIR.result_uR = hilbertIIR.state_uR10 * hilbertIIR.poleU10 - hilbertIIR.state_iR10 * hilbertIIR.poleI10 + hilbertIIR.input_uR * hilbertIIR.coeffU10 - hilbertIIR.input_iR * hilbertIIR.coeffI10;
+hilbertIIR.result_iL = hilbertIIR.state_uL10 * hilbertIIR.poleI10 + hilbertIIR.state_iL10 * hilbertIIR.poleU10 + hilbertIIR.input_uL * hilbertIIR.coeffI10 + hilbertIIR.input_iL * hilbertIIR.coeffU10;
+hilbertIIR.result_iR = hilbertIIR.state_uR10 * hilbertIIR.poleI10 + hilbertIIR.state_iR10 * hilbertIIR.poleU10 + hilbertIIR.input_uR * hilbertIIR.coeffI10 + hilbertIIR.input_iR * hilbertIIR.coeffU10;
+spl0 += hilbertIIR.result_uL;hilbertIIR.state_uL10 = hilbertIIR.result_uL;
+spl1 += hilbertIIR.result_uR;hilbertIIR.state_uR10 = hilbertIIR.result_uR;
+spl2 += hilbertIIR.result_iL;hilbertIIR.state_iL10 = hilbertIIR.result_iL;
+spl3 += hilbertIIR.result_iR;hilbertIIR.state_iR10 = hilbertIIR.result_iR;
+hilbertIIR.result_uL = hilbertIIR.state_uL11 * hilbertIIR.poleU11 - hilbertIIR.state_iL11 * hilbertIIR.poleI11 + hilbertIIR.input_uL * hilbertIIR.coeffU11 - hilbertIIR.input_iL * hilbertIIR.coeffI11;
+hilbertIIR.result_uR = hilbertIIR.state_uR11 * hilbertIIR.poleU11 - hilbertIIR.state_iR11 * hilbertIIR.poleI11 + hilbertIIR.input_uR * hilbertIIR.coeffU11 - hilbertIIR.input_iR * hilbertIIR.coeffI11;
+hilbertIIR.result_iL = hilbertIIR.state_uL11 * hilbertIIR.poleI11 + hilbertIIR.state_iL11 * hilbertIIR.poleU11 + hilbertIIR.input_uL * hilbertIIR.coeffI11 + hilbertIIR.input_iL * hilbertIIR.coeffU11;
+hilbertIIR.result_iR = hilbertIIR.state_uR11 * hilbertIIR.poleI11 + hilbertIIR.state_iR11 * hilbertIIR.poleU11 + hilbertIIR.input_uR * hilbertIIR.coeffI11 + hilbertIIR.input_iR * hilbertIIR.coeffU11;
+spl0 += hilbertIIR.result_uL;hilbertIIR.state_uL11 = hilbertIIR.result_uL;
+spl1 += hilbertIIR.result_uR;hilbertIIR.state_uR11 = hilbertIIR.result_uR;
+spl2 += hilbertIIR.result_iL;hilbertIIR.state_iL11 = hilbertIIR.result_iL;
+spl3 += hilbertIIR.result_iR;hilbertIIR.state_iR11 = hilbertIIR.result_iR;
+hilbertIIR.result_uL = hilbertIIR.state_uL12 * hilbertIIR.poleU12 - hilbertIIR.state_iL12 * hilbertIIR.poleI12 + hilbertIIR.input_uL * hilbertIIR.coeffU12 - hilbertIIR.input_iL * hilbertIIR.coeffI12;
+hilbertIIR.result_uR = hilbertIIR.state_uR12 * hilbertIIR.poleU12 - hilbertIIR.state_iR12 * hilbertIIR.poleI12 + hilbertIIR.input_uR * hilbertIIR.coeffU12 - hilbertIIR.input_iR * hilbertIIR.coeffI12;
+hilbertIIR.result_iL = hilbertIIR.state_uL12 * hilbertIIR.poleI12 + hilbertIIR.state_iL12 * hilbertIIR.poleU12 + hilbertIIR.input_uL * hilbertIIR.coeffI12 + hilbertIIR.input_iL * hilbertIIR.coeffU12;
+hilbertIIR.result_iR = hilbertIIR.state_uR12 * hilbertIIR.poleI12 + hilbertIIR.state_iR12 * hilbertIIR.poleU12 + hilbertIIR.input_uR * hilbertIIR.coeffI12 + hilbertIIR.input_iR * hilbertIIR.coeffU12;
+spl0 += hilbertIIR.result_uL;hilbertIIR.state_uL12 = hilbertIIR.result_uL;
+spl1 += hilbertIIR.result_uR;hilbertIIR.state_uR12 = hilbertIIR.result_uR;
+spl2 += hilbertIIR.result_iL;hilbertIIR.state_iL12 = hilbertIIR.result_iL;
+spl3 += hilbertIIR.result_iR;hilbertIIR.state_iR12 = hilbertIIR.result_iR;
+hilbertIIR.result_uL = hilbertIIR.state_uL13 * hilbertIIR.poleU13 - hilbertIIR.state_iL13 * hilbertIIR.poleI13 + hilbertIIR.input_uL * hilbertIIR.coeffU13 - hilbertIIR.input_iL * hilbertIIR.coeffI13;
+hilbertIIR.result_uR = hilbertIIR.state_uR13 * hilbertIIR.poleU13 - hilbertIIR.state_iR13 * hilbertIIR.poleI13 + hilbertIIR.input_uR * hilbertIIR.coeffU13 - hilbertIIR.input_iR * hilbertIIR.coeffI13;
+hilbertIIR.result_iL = hilbertIIR.state_uL13 * hilbertIIR.poleI13 + hilbertIIR.state_iL13 * hilbertIIR.poleU13 + hilbertIIR.input_uL * hilbertIIR.coeffI13 + hilbertIIR.input_iL * hilbertIIR.coeffU13;
+hilbertIIR.result_iR = hilbertIIR.state_uR13 * hilbertIIR.poleI13 + hilbertIIR.state_iR13 * hilbertIIR.poleU13 + hilbertIIR.input_uR * hilbertIIR.coeffI13 + hilbertIIR.input_iR * hilbertIIR.coeffU13;
+spl0 += hilbertIIR.result_uL;hilbertIIR.state_uL13 = hilbertIIR.result_uL;
+spl1 += hilbertIIR.result_uR;hilbertIIR.state_uR13 = hilbertIIR.result_uR;
+spl2 += hilbertIIR.result_iL;hilbertIIR.state_iL13 = hilbertIIR.result_iL;
+spl3 += hilbertIIR.result_iR;hilbertIIR.state_iR13 = hilbertIIR.result_iR;
