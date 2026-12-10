@@ -12,9 +12,7 @@ As a hilbert filter outputs a signal with a real and imaginary component (even i
 Additional note: the JSFX plugin includes an Instance Type parameter which can be set to "Initial" or "Extra", depending on where it is placed in the container's chain. For best results, set the initial instance of hilbertIIR (the one at the very beginning of the container to turn the real input signal into an analytic one) to "Initial", and set all extra instances that appear later to "Extra". The Instance Type simply decides whether the plugin should gain compensate for real inputs and initialize an auxiliary modulation signal that some of the [extra](extras) JSFX plugins rely on.
 
 ### JSFX source code for use within other JSFX plugins
-hilbertIIR.jsfx is designed such that its source code could be used as a component you can incorporate into any effect that requires an analytic signal, so long as you keep these implementation details in mind:
- - All variables (buffers included) use JSFX's pseudo-namespacing for variable names, so they share the prefix `hilbertIIR.` to minimize the chance of conflicting with other variables in the effect.
- - In terms of buffers, this implementation is designed under the assumption that `freemem` has been initialized to a free memory index, and that there is space after that index to store new buffers, up until `freemem` has been updated to indicate the next free memory index after the hilbertIIR buffers.
+hilbertIIR.jsfx is designed such that its source code could be used as a component you can incorporate into any effect that requires an analytic signal, and given that all variables use JSFX's pseudo-namespacing for variable names (using the shared prefix `hilbertIIR.`), the chance of conflict with other variables in the effect is very minimal. Additionally, this implementation doesn't use any buffers, only namespaced variables.
 
 ### C++ header include for use in C++ based plugins
 The C++ usage guide as described in the original repo is as follows:
