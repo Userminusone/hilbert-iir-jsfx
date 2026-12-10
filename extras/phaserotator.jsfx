@@ -1,0 +1,33 @@
+desc:Phase Rotator (Complex Input) (Userminusone)
+
+slider1:phaserot=0<-180,180,0.001>Phase Rotate (degrees)
+slider2:rotmult=1<1,16,1>Multiply Rotation
+
+in_pin:left real
+in_pin:right real
+in_pin:left imag
+in_pin:right imag
+out_pin:left real
+out_pin:right real
+out_pin:left imag
+out_pin:right imag
+
+@init
+phaserot_angle = $PI * phaserot * rotmult / 180;
+multU = cos(phaserot_angle);
+multI = sin(phaserot_angle);
+last_phaserot_angle = phaserot_angle;
+
+@slider
+phaserot_angle = $PI * phaserot * rotmult / 180;
+(phaserot_angle != last_phaserot_angle) ? (
+  multU = cos(phaserot_angle);
+  multI = sin(phaserot_angle);
+
+  last_phaserot_angle = phaserot_angle;
+);
+
+@sample
+out0 = spl0 * multU - spl2 * multI;out1 = spl1 * multU - spl3 * multI;
+out2 = spl0 * multI + spl2 * multU;out3 = spl1 * multI + spl3 * multU;
+spl0 = out0;spl1 = out1;spl2 = out2;spl3 = out3;
